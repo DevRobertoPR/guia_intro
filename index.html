@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía Definitiva de PSeInt - Lógica de Programación</title>
+    <style>
+      :root {
+        --primary: #1f3c88;
+        --secondary: #3b82f6;
+        --accent: #f59e0b;
+        --success: #10b981;
+        --dark: #1e293b;
+        --light: #f8fafc;
+        --code-bg: #1e1e1e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      .promo-box {
+        margin: 1.5rem auto 0;
+        max-width: 700px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 14px;
+        padding: 1rem 1.2rem;
+        backdrop-filter: blur(4px);
+      }
+
+      .promo-autor {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 700;
+        color: white;
+      }
+
+      .promo-texto {
+        margin: 0.4rem 0 0;
+        font-size: 0.95rem;
+        color: #e2e8f0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #f1f5f9;
+        margin: 0;
+        color: var(--dark);
+        line-height: 1.7;
+      }
+
+      header {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 4rem 1rem;
+        text-align: center;
+        clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+      }
+
+      header h1 {
+        margin-bottom: 0.5rem;
+      }
+
+      nav {
+        background: white;
+        position: sticky;
+        top: 0;
+        padding: 1rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--primary);
+        font-weight: bold;
+        font-size: 0.95rem;
+      }
+
+      nav a:hover {
+        color: var(--secondary);
+      }
+
+      main {
+        max-width: 980px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      section {
+        background: white;
+        padding: 2.5rem;
+        margin-bottom: 3rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        border-left: 8px solid var(--secondary);
+      }
+
+      h2 {
+        color: var(--primary);
+        margin-top: 0;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.5rem;
+      }
+
+      h3 {
+        color: var(--secondary);
+        margin-top: 2rem;
+      }
+
+      h4 {
+        color: var(--primary);
+        margin-bottom: 0.6rem;
+      }
+
+      .teoria-box {
+        background: #eff6ff;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        border: 1px solid #dbeafe;
+      }
+
+      .mini-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 1rem 1.2rem;
+        border-radius: 10px;
+        margin: 1rem 0;
+      }
+
+      .important {
+        background: #fff7ed;
+        border: 1px solid #ffedd5;
+        color: #9a3412;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+      }
+
+      .success-box {
+        background: #ecfdf5;
+        border: 1px solid #d1fae5;
+        color: #065f46;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+      }
+
+      .question-box {
+        background: #f8fafc;
+        border-left: 5px solid var(--accent);
+        padding: 1rem 1.2rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+      }
+
+      pre {
+        background: var(--code-bg);
+        color: #d1d5db;
+        padding: 1.5rem;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-family: "Fira Code", Consolas, monospace;
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+        line-height: 1.6;
+        white-space: pre;
+      }
+
+      code {
+        font-family: "Fira Code", Consolas, monospace;
+      }
+
+      .keyword {
+        color: #569cd6;
+        font-weight: bold;
+      }
+
+      .type {
+        color: #4ec9b0;
+      }
+
+      .string {
+        color: #ce9178;
+      }
+
+      .comment {
+        color: #6a9955;
+      }
+
+      .number {
+        color: #b5cea8;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--primary);
+        color: white;
+      }
+
+      ul,
+      ol {
+        padding-left: 1.2rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+      }
+
+      footer {
+        text-align: center;
+        padding: 3rem;
+        background: var(--dark);
+        color: white;
+        margin-top: 4rem;
+      }
+
+      .exercise-list li {
+        margin-bottom: 0.8rem;
+      }
+
+      .formula {
+        background: #e0f2fe;
+        color: #0c4a6e;
+        padding: 0.8rem 1rem;
+        border-radius: 8px;
+        margin: 0.8rem 0;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Guía Maestra de PSeInt</h1>
+      <p>De principiante a estudiante que entiende la lógica paso a paso</p>
+
+      <div class="promo-box">
+        <p class="promo-autor">Guía elaborada por Roberto Pérez Rodríguez</p>
+        <p class="promo-texto">
+          Asesorías, apoyo en tareas y explicación paso a paso de temas de
+          programación.
+        </p>
+      </div>
+    </header>
+
+    <nav>
+      <a href="#algoritmos">Algoritmos</a>
+      <a href="#variables">Variables</a>
+      <a href="#operadores">Operadores</a>
+      <a href="#condicionales">Condicionales</a>
+      <a href="#ciclos">Ciclos</a>
+      <a href="#ejercicios">Ejercicios</a>
+    </nav>
+
+    <main>
+      <section id="algoritmos">
+        <h2>1. Algoritmos y Lógica</h2>
+
+        <div class="teoria-box">
+          Un algoritmo es una secuencia lógica y finita de pasos que sirve para
+          resolver un problema. En otras palabras, es una serie de instrucciones
+          ordenadas para llegar a un resultado.
+        </div>
+
+        <p>
+          Antes de programar, conviene pensar primero
+          <strong>qué quiero resolver</strong>,
+          <strong>qué datos necesito</strong> y
+          <strong>qué resultado voy a mostrar</strong>. Esa forma de pensar es
+          la base de la lógica de programación.
+        </p>
+
+        <h3>Características de un algoritmo</h3>
+        <ul>
+          <li>
+            <strong>Preciso:</strong> cada paso debe estar claro, sin
+            ambigüedades.
+          </li>
+          <li>
+            <strong>Definido:</strong> si se ejecuta varias veces con los mismos
+            datos, debe dar el mismo resultado.
+          </li>
+          <li><strong>Finito:</strong> debe tener un inicio y un final.</li>
+        </ul>
+
+        <h3>Forma general en PSeInt</h3>
+        <pre><code><span class="keyword">Proceso</span> NombreDelProceso
+
+    <span class="comment">// Instrucciones</span>
+
+<span class="keyword">FinProceso</span></code></pre>
+
+        <div class="mini-box">
+          <h4>¿Cómo se usa?</h4>
+          <p>
+            Todo algoritmo en PSeInt suele empezar con <code>Proceso</code> y
+            terminar con <code>FinProceso</code>. Dentro van las instrucciones
+            que resolverán el problema.
+          </p>
+        </div>
+
+        <h3>Ejemplo básico</h3>
+        <pre><code><span class="keyword">Proceso</span> HolaMundo
+
+    <span class="keyword">Escribir</span> <span class="string">"Hola Mundo"</span>
+
+<span class="keyword">FinProceso</span></code></pre>
+
+        <div class="question-box">
+          <strong>¿Qué hace este código?</strong><br />
+          Inicia un proceso llamado <code>HolaMundo</code>, muestra un mensaje
+          en pantalla y luego finaliza.
+        </div>
+
+        <div class="important">
+          <strong>Idea clave para examen:</strong> un algoritmo no es solo
+          código. También es la forma ordenada de resolver un problema.
+        </div>
+      </section>
+
+      <section id="variables">
+        <h2>2. Variables, tipos de datos, lectura y asignación</h2>
+
+        <div class="teoria-box">
+          Las variables son espacios en memoria donde guardamos información que
+          el programa va a usar. Puedes imaginarlas como cajas con nombre.
+        </div>
+
+        <h3>Reglas para nombrar variables</h3>
+        <ul>
+          <li>Deben comenzar con letra.</li>
+          <li>Pueden tener letras, números y guion bajo.</li>
+          <li>No deben llevar espacios.</li>
+          <li>
+            No conviene usar nombres confusos como <code>x</code> o
+            <code>a</code> si el problema pide algo más claro.
+          </li>
+        </ul>
+
+        <div class="important">
+          <strong>Dato Pro:</strong> usa nombres descriptivos. Por ejemplo,
+          <code>promedio_final</code>, <code>edad_alumno</code>,
+          <code>precio_producto</code>.
+        </div>
+
+        <h3>Tipos de datos</h3>
+        <p>
+          El tipo de dato indica qué clase de información va a guardar la
+          variable.
+        </p>
+
+        <table>
+          <tr>
+            <th>Tipo</th>
+            <th>Descripción</th>
+            <th>Ejemplo</th>
+          </tr>
+          <tr>
+            <td><span class="type">Entero</span></td>
+            <td>Números sin decimales</td>
+            <td>25, -10, 0</td>
+          </tr>
+          <tr>
+            <td><span class="type">Real</span></td>
+            <td>Números con decimales</td>
+            <td>3.14, 95.5</td>
+          </tr>
+          <tr>
+            <td><span class="type">Cadena</span></td>
+            <td>Texto entre comillas</td>
+            <td>"Roberto"</td>
+          </tr>
+          <tr>
+            <td><span class="type">Logico</span></td>
+            <td>Verdadero o Falso</td>
+            <td>Verdadero</td>
+          </tr>
+        </table>
+
+        <h3>Declarar variables</h3>
+        <pre><code><span class="keyword">Definir</span> edad <span class="keyword">Como</span> <span class="type">Entero</span>
+<span class="keyword">Definir</span> nombre <span class="keyword">Como</span> <span class="type">Cadena</span>
+<span class="keyword">Definir</span> promedio <span class="keyword">Como</span> <span class="type">Real</span>
+<span class="keyword">Definir</span> activo <span class="keyword">Como</span> <span class="type">Logico</span></code></pre>
+
+        <div class="mini-box">
+          <h4>¿Qué significa declarar?</h4>
+          <p>
+            Significa indicar al programa qué variable vas a usar y de qué tipo
+            será.
+          </p>
+        </div>
+
+        <h3>Asignación</h3>
+        <p>
+          En PSeInt, el operador <code>&lt;-</code> sirve para guardar un valor
+          dentro de una variable.
+        </p>
+
+        <pre><code>edad <span class="keyword">&lt;-</span> <span class="number">24</span>
+nombre <span class="keyword">&lt;-</span> <span class="string">"Roberto"</span>
+activo <span class="keyword">&lt;-</span> Verdadero</code></pre>
+
+        <div class="question-box">
+          <strong>¿Qué hace?</strong><br />
+          Guarda el valor 24 en la variable <code>edad</code>, el texto
+          "Roberto" en <code>nombre</code> y el valor lógico
+          <code>Verdadero</code> en <code>activo</code>.
+        </div>
+
+        <h3>Entrada de datos con Leer</h3>
+        <p>
+          <code>Leer</code> se usa cuando el programa necesita que el usuario
+          escriba un dato.
+        </p>
+
+        <pre><code><span class="keyword">Leer</span> nombre
+<span class="keyword">Leer</span> edad</code></pre>
+
+        <h3>Salida de datos con Escribir</h3>
+        <p>
+          <code>Escribir</code> se usa para mostrar mensajes o resultados en
+          pantalla.
+        </p>
+
+        <pre><code><span class="keyword">Escribir</span> <span class="string">"Tu nombre es: "</span>, nombre
+<span class="keyword">Escribir</span> <span class="string">"Tu edad es: "</span>, edad</code></pre>
+
+        <h3>Ejemplo completo</h3>
+        <pre><code><span class="keyword">Proceso</span> DatosPersonales
+
+    <span class="keyword">Definir</span> nombre <span class="keyword">Como</span> <span class="type">Cadena</span>
+    <span class="keyword">Definir</span> edad <span class="keyword">Como</span> <span class="type">Entero</span>
+
+    <span class="keyword">Escribir</span> <span class="string">"Ingresa tu nombre:"</span>
+    <span class="keyword">Leer</span> nombre
+
+    <span class="keyword">Escribir</span> <span class="string">"Ingresa tu edad:"</span>
+    <span class="keyword">Leer</span> edad
+
+    <span class="keyword">Escribir</span> <span class="string">"Hola "</span>, nombre
+    <span class="keyword">Escribir</span> <span class="string">"Tienes "</span>, edad, <span class="string">" años"</span>
+
+<span class="keyword">FinProceso</span></code></pre>
+
+        <div class="question-box">
+          <strong>Explicación del ejemplo:</strong><br />
+          El programa declara dos variables, pide ambos datos al usuario y luego
+          los muestra. Aquí ya se usan tres ideas importantes: declarar, leer y
+          escribir.
+        </div>
+      </section>
+
+      <section id="operadores">
+        <h2>3. Operadores y jerarquía</h2>
+
+        <div class="teoria-box">
+          Los operadores permiten hacer operaciones con variables o valores. Los
+          más comunes son aritméticos, relacionales y lógicos.
+        </div>
+
+        <h3>Operadores aritméticos</h3>
+        <table>
+          <tr>
+            <th>Operador</th>
+            <th>Uso</th>
+            <th>Ejemplo</th>
+          </tr>
+          <tr>
+            <td>+</td>
+            <td>Suma</td>
+            <td>5 + 3</td>
+          </tr>
+          <tr>
+            <td>-</td>
+            <td>Resta</td>
+            <td>8 - 2</td>
+          </tr>
+          <tr>
+            <td>*</td>
+            <td>Multiplicación</td>
+            <td>4 * 6</td>
+          </tr>
+          <tr>
+            <td>/</td>
+            <td>División</td>
+            <td>10 / 2</td>
+          </tr>
+          <tr>
+            <td>MOD</td>
+            <td>Residuo</td>
+            <td>10 MOD 3</td>
+          </tr>
+          <tr>
+            <td>^</td>
+            <td>Potencia</td>
+            <td>2 ^ 3</td>
+          </tr>
+        </table>
+
+        <h3>Ejemplo</h3>
+        <pre><code><span class="keyword">Proceso</span> OperacionesBasicas
+
+    <span class="keyword">Definir</span> a, b, suma, resta, multiplicacion <span class="keyword">Como</span> <span class="type">Entero</span>
+    <span class="keyword">Definir</span> division <span class="keyword">Como</span> <span class="type">Real</span>
+
+    <span class="keyword">Escribir</span> <span class="string">"Ingresa el primer numero:"</span>
+    <span class="keyword">Leer</span> a
+
+    <span class="keyword">Escribir</span> <span class="string">"Ingresa el segundo numero:"</span>
+    <span class="keyword">Leer</span> b
+
+    suma <span class="keyword">&lt;-</span> a + b
+    resta <span class="keyword">&lt;-</span> a - b
+    multiplicacion <span class="keyword">&lt;-</span> a * b
+    division <span class="keyword">&lt;-</span> a / b
+
+    <span class="keyword">Escribir</span> <span class="string">"Suma: "</span>, suma
+    <span class="keyword">Escribir</span> <span class="string">"Resta: "</span>, resta
+    <span class="keyword">Escribir</span> <span class="string">"Multiplicacion: "</span>, multiplicacion
+    <span class="keyword">Escribir</span> <span class="string">"Division: "</span>, division
+
+<span class="keyword">FinProceso</span></code></pre>
+
+        <div class="question-box">
+          <strong>Explicación:</strong><br />
+          El programa pide dos números, realiza operaciones con ellos y guarda
+          los resultados en otras variables para después mostrarlos.
+        </div>
+
+        <h3>Jerarquía de operaciones</h3>
+        <p>PSeInt resuelve las operaciones en este orden:</p>
+        <ol>
+          <li>Paréntesis <code>()</code></li>
+          <li>Potencia <code>^</code></li>
+          <li>Multiplicación, división y módulo <code>* / MOD</code></li>
+          <li>Suma y resta <code>+ -</code></li>
+        </ol>
+
+        <pre><code><span class="comment">// Ejemplo de jerarquía</span>
+resultado <span class="keyword">&lt;-</span> <span class="number">10</span> + <span class="number">5</span> * <span class="number">2</span></code></pre>
+
+        <div class="important">
+          <strong>Resultado:</strong> da 20 y no 30, porque primero se hace la
+          multiplicación.
+        </div>
+
+        <h3>Operadores relacionales</h3>
+        <p>
+          Se usan para comparar valores. El resultado de una comparación es
+          Verdadero o Falso.
+        </p>
+
+        <table>
+          <tr>
+            <th>Operador</th>
+            <th>Significado</th>
+          </tr>
+          <tr>
+            <td>&gt;</td>
+            <td>Mayor que</td>
+          </tr>
+          <tr>
+            <td>&lt;</td>
+            <td>Menor que</td>
+          </tr>
+          <tr>
+            <td>&gt;=</td>
+            <td>Mayor o igual que</td>
+          </tr>
+          <tr>
+            <td>&lt;=</td>
+            <td>Menor o igual que</td>
+          </tr>
+          <tr>
+            <td>=</td>
+            <td>Igual que</td>
+          </tr>
+          <tr>
+            <td>&lt;&gt;</td>
+            <td>Diferente de</td>
+          </tr>
+        </table>
+
+        <pre><code>edad &gt;= <span class="number">18</span>
+calificacion = <span class="number">100</span>
+numero &lt;&gt; <span class="number">0</span></code></pre>
+
+        <h3>Operadores lógicos</h3>
+        <p>Sirven para unir condiciones.</p>
+
+        <table>
+          <tr>
+            <th>Operador</th>
+            <th>Significado</th>
+          </tr>
+          <tr>
+            <td>Y</td>
+            <td>Ambas condiciones deben cumplirse</td>
+          </tr>
+          <tr>
+            <td>O</td>
+            <td>Se debe cumplir al menos una</td>
+          </tr>
+          <tr>
+            <td>NO</td>
+            <td>Niega la condición</td>
+          </tr>
+        </table>
+
+        <pre><code>edad &gt;= <span class="number">18</span> <span class="keyword">Y</span> edad &lt;= <span class="number">60</span>
+dia = <span class="string">"sabado"</span> <span class="keyword">O</span> dia = <span class="string">"domingo"</span>
+<span class="keyword">NO</span> (numero = <span class="number">0</span>)</code></pre>
+
+        <div class="success-box">
+          <strong>Clave para recordar:</strong><br />
+          <strong>Y</strong> pide que todo se cumpla.<br />
+          <strong>O</strong> acepta una opción verdadera.<br />
+          <strong>NO</strong> invierte el resultado.
+        </div>
+      </section>
+
+      <section id="condicionales">
+        <h2>4. Estructuras de decisión</h2>
+
+        <div class="teoria-box">
+          Las estructuras condicionales permiten que el programa tome
+          decisiones. Gracias a ellas, el algoritmo no siempre sigue el mismo
+          camino.
+        </div>
+
+        <h3>Sentencia Si (If)</h3>
+        <p>
+          Se usa cuando quieres evaluar una condición y, según el resultado,
+          ejecutar una instrucción o otra.
+        </p>
+
+        <pre><code><span class="keyword">Si</span> promedio &gt;= <span class="number">70</span> <span class="keyword">Entonces</span>
+    <span class="keyword">Escribir</span> <span class="string">"Aprobado"</span>
+<span class="keyword">Sino</span>
+    <span class="keyword">Escribir</span> <span class="string">"Reprobado"</span>
+<span class="keyword">FinSi</span></code></pre>
+
+        <div class="question-box">
+          <strong>¿Cómo funciona?</strong><br />
+          Primero se evalúa la condición <code>promedio &gt;= 70</code>. Si es
+          verdadera, escribe "Aprobado". Si es falsa, entra al
+          <code>Sino</code>.
+        </div>
+
+        <h3>Ejemplo completo</h3>
+        <pre><code><span class="keyword">Proceso</span> EvaluarCalificacion
+
+    <span class="keyword">Definir</span> calificacion <span class="keyword">Como</span> <span class="type">Real</span>
+
+    <span class="keyword">Escribir</span> <span class="string">"Ingresa la calificacion del alumno:"</span>
+    <span class="keyword">Leer</span> calificacion
+
+    <span class="keyword">Si</span> calificacion &gt;= <span class="number">70</span> <span class="keyword">Entonces</span>
+        <span class="keyword">Escribir</span> <span class="string">"El alumno aprobo"</span>
+    <span class="keyword">Sino</span>
+        <span class="keyword">Escribir</span> <span class="string">"El alumno reprobo"</span>
+    <span class="keyword">FinSi</span>
+
+<span class="keyword">FinProceso</span></code></pre>
+
+        <div class="mini-box">
+          <h4>¿Cuándo usar Si?</h4>
+          <p>
+            Cuando solo necesitas evaluar una condición o dos caminos: verdadero
+            o falso.
+          </p>
+        </div>
+
+        <h3>Selección múltiple (Segun / Switch)</h3>
+        <p>
+          Se usa cuando hay varias opciones posibles y quieres escoger una según
+          el valor de una variable. Es muy útil para menús.
+        </p>
+
+        <pre><code><span class="keyword">Segun</span> opcion <span class="keyword">Hacer</span>
+    <span class="number">1</span>:
+        <span class="keyword">Escribir</span> <span class="string">"Perfil"</span>
+    <span class="number">2</span>:
+        <span class="keyword">Escribir</span> <span class="string">"Configuracion"</span>
+    <span class="keyword">De Otro Modo:</span>
+        <span class="keyword">Escribir</span> <span class="string">"Opcion invalida"</span>
+<span class="keyword">FinSegun</span></code></pre>
+
+        <h3>Ejemplo completo</h3>
+        <pre><code><span class="keyword">Proceso</span> MenuSimple
+
+    <span class="keyword">Definir</span> opcion <span class="keyword">Como</span> <span class="type">Entero</span>
+
+    <span class="keyword">Escribir</span> <span class="string">"1. Ver perfil"</span>
+    <span class="keyword">Escribir</span> <span class="string">"2. Configuracion"</span>
+    <span class="keyword">Escribir</span> <span class="string">"3. Salir"</span>
+    <span class="keyword">Escribir</span> <span class="string">"Elige una opcion:"</span>
+    <span class="keyword">Leer</span> opcion
+
+    <span class="keyword">Segun</span> opcion <span class="keyword">Hacer</span>
+        <span class="number">1</span>:
+            <span class="keyword">Escribir</span> <span class="string">"Entraste a perfil"</span>
+        <span class="number">2</span>:
+            <span class="keyword">Escribir</span> <span class="string">"Entraste a configuracion"</span>
+        <span class="number">3</span>:
+            <span class="keyword">Escribir</span> <span class="string">"Saliendo del sistema"</span>
+        <span class="keyword">De Otro Modo:</span>
+            <span class="keyword">Escribir</span> <span class="string">"Opcion no valida"</span>
+    <span class="keyword">FinSegun</span>
+
+<span class="keyword">FinProceso</span></code></pre>
+
+        <div class="mini-box">
+          <h4>¿Cuándo usar Segun?</h4>
+          <p>
+            Cuando tienes varias opciones concretas, por ejemplo 1, 2, 3 o días
+            de la semana. Así el código se ve más ordenado que usar muchos
+            <code>Si</code>.
+          </p>
+        </div>
+
+        <div class="important">
+          <strong>Clave de examen:</strong> <code>Si</code> se usa para
+          decisiones con condiciones. <code>Segun</code> se usa cuando una
+          variable puede tomar varias opciones específicas.
+        </div>
+      </section>
+
+      <section id="ciclos">
+        <h2>5. Ciclos e iteraciones</h2>
+
+        <div class="teoria-box">
+          Los ciclos sirven para repetir instrucciones varias veces sin tener
+          que escribirlas una por una.
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-box">
+            <h4>Mientras (While)</h4>
+            <p>
+              Evalúa la condición al inicio. Si es falsa desde el principio, no
+              entra.
+            </p>
+          </div>
+          <div class="mini-box">
+            <h4>Repetir (Do-While)</h4>
+            <p>
+              Primero ejecuta y luego evalúa. Por eso se ejecuta al menos una
+              vez.
+            </p>
+          </div>
+        </div>
+
+        <h3>Ciclo Para (For)</h3>
+        <p>Se usa cuando ya sabes cuántas veces quieres repetir algo.</p>
+
+        <pre><code><span class="keyword">Para</span> i <span class="keyword">&lt;-</span> <span class="number">1</span> <span class="keyword">Hasta</span> <span class="number">10</span> <span class="keyword">Con Paso</span> <span class="number">1</span> <span class="keyword">Hacer</span>
+    <span class="keyword">Escribir</span> <span class="string">"Contador: "</span>, i
+<span class="keyword">FinPara</span></code></pre>
+
+        <div class="question-box">
+          <strong>Explicación:</strong><br />
+          La variable <code>i</code> empieza en 1, aumenta de 1 en 1 y se repite
+          hasta llegar a 10.
+        </div>
+
+        <h3>Ejemplo: tabla de multiplicar</h3>
+        <pre><code><span class="keyword">Proceso</span> TablaDelCinco
+
+    <span class="keyword">Definir</span> i <span class="keyword">Como</span> <span class="type">Entero</span>
+
+    <span class="keyword">Para</span> i <span class="keyword">&lt;-</span> <span class="number">1</span> <span class="keyword">Hasta</span> <span class="number">10</span> <span class="keyword">Hacer</span>
+        <span class="keyword">Escribir</span> <span class="number">5</span>, <span class="string">" x "</span>, i, <span class="string">" = "</span>, <span class="number">5</span> * i
+    <span class="keyword">FinPara</span>
+
+<span class="keyword">FinProceso</span></code></pre>
+
+        <h3>Ciclo Mientras (While)</h3>
+        <p>
+          Se usa cuando no sabes exactamente cuántas veces se repetirá, pero sí
+          sabes cuál es la condición para seguir.
+        </p>
+
+        <pre><code><span class="keyword">Proceso</span> ContadorMientras
+
+    <span class="keyword">Definir</span> numero <span class="keyword">Como</span> <span class="type">Entero</span>
+
+    numero <span class="keyword">&lt;-</span> <span class="number">1</span>
+
+    <span class="keyword">Mientras</span> numero &lt;= <span class="number">5</span> <span class="keyword">Hacer</span>
+        <span class="keyword">Escribir</span> numero
+        numero <span class="keyword">&lt;-</span> numero + <span class="number">1</span>
+    <span class="keyword">FinMientras</span>
+
+<span class="keyword">FinProceso</span></code></pre>
+
+        <div class="question-box">
+          <strong>¿Hasta cuándo se repite?</strong><br />
+          Mientras la condición sea verdadera. En este caso, hasta que
+          <code>numero</code> deje de ser menor o igual a 5.
+        </div>
+
+        <h3>Ciclo Repetir (Do-While)</h3>
+        <p>
+          Se usa cuando el bloque debe ejecutarse primero y después validar si
+          continúa.
+        </p>
+
+        <pre><code><span class="keyword">Proceso</span> ValidarContrasena
+
+    <span class="keyword">Definir</span> clave <span class="keyword">Como</span> <span class="type">Cadena</span>
+
+    <span class="keyword">Repetir</span>
+        <span class="keyword">Escribir</span> <span class="string">"Ingresa la contraseña:"</span>
+        <span class="keyword">Leer</span> clave
+    <span class="keyword">Hasta Que</span> clave = <span class="string">"1234"</span>
+
+<span class="keyword">FinProceso</span></code></pre>
+
+        <div class="question-box">
+          <strong>Explicación:</strong><br />
+          El programa siempre pedirá la contraseña al menos una vez. Luego
+          revisa si ya es correcta. Si todavía no lo es, vuelve a repetir.
+        </div>
+
+        <div class="important">
+          <strong>Diferencia crítica:</strong><br />
+          <strong>Mientras</strong> pregunta primero y luego entra.<br />
+          <strong>Repetir</strong> entra primero y luego pregunta si sigue.
+        </div>
+      </section>
+
+      <section id="ejercicios" style="border-left-color: var(--success)">
+        <h2>6. Ejercicios y cosas clave para practicar</h2>
+
+        <div class="success-box">
+          La mejor forma de aprender programación es practicar. No basta con
+          leer: hay que escribir los algoritmos y ejecutarlos.
+        </div>
+
+        <h3>Cosas clave que debes recordar</h3>
+        <ul>
+          <li>Todo algoritmo debe tener inicio y fin.</li>
+          <li><code>Definir</code> sirve para declarar variables.</li>
+          <li><code>Leer</code> sirve para recibir datos del usuario.</li>
+          <li><code>Escribir</code> sirve para mostrar resultados.</li>
+          <li><code>&lt;-</code> sirve para asignar valores.</li>
+          <li><code>Si</code> y <code>Segun</code> sirven para decidir.</li>
+          <li>
+            <code>Para</code>, <code>Mientras</code> y
+            <code>Repetir</code> sirven para repetir.
+          </li>
+        </ul>
+
+        <h3>Preguntas abiertas que podrían venir en examen</h3>
+        <div class="question-box">
+          <strong>¿Qué es una variable?</strong><br />
+          Es un espacio en memoria que almacena información que el programa
+          necesita usar.
+        </div>
+
+        <div class="question-box">
+          <strong>¿Qué hace la instrucción Leer?</strong><br />
+          Permite que el usuario capture datos desde el teclado.
+        </div>
+
+        <div class="question-box">
+          <strong>¿Cuál es la diferencia entre Mientras y Repetir?</strong
+          ><br />
+          Mientras evalúa la condición antes de ejecutar el bloque. Repetir
+          ejecuta primero y evalúa al final.
+        </div>
+
+        <div class="question-box">
+          <strong>¿Cuándo conviene usar Para?</strong><br />
+          Cuando ya sabemos cuántas veces se repetirá una acción.
+        </div>
+
+        <h3>Retos para practicar por tema</h3>
+
+        <h4>Variables y datos</h4>
+        <ol class="exercise-list">
+          <li>
+            Crear un programa que pida nombre, edad y carrera, y luego los
+            muestre.
+          </li>
+          <li>Pedir base y altura de un rectángulo y mostrar el área.</li>
+        </ol>
+
+        <h4>Operadores</h4>
+        <ol class="exercise-list">
+          <li>
+            Pedir dos números y mostrar suma, resta, multiplicación y división.
+          </li>
+          <li>Pedir un número y mostrar su doble, triple y cuadrado.</li>
+          <li>Pedir dos números y decir cuál es mayor.</li>
+        </ol>
+
+        <h4>Condicionales</h4>
+        <ol class="exercise-list">
+          <li>
+            Pedir la edad de una persona y decir si es mayor o menor de edad.
+          </li>
+          <li>Pedir un número y decir si es positivo, negativo o cero.</li>
+          <li>Pedir una calificación y mostrar si aprobó o reprobó.</li>
+          <li>Crear un menú de 3 opciones usando <code>Segun</code>.</li>
+        </ol>
+
+        <h4>Ciclos</h4>
+        <ol class="exercise-list">
+          <li>Mostrar los números del 1 al 10 con <code>Para</code>.</li>
+          <li>Mostrar la tabla de multiplicar de un número.</li>
+          <li>
+            Pedir números hasta que el usuario escriba 0 con
+            <code>Mientras</code>.
+          </li>
+          <li>
+            Pedir una contraseña hasta que sea correcta con
+            <code>Repetir</code>.
+          </li>
+        </ol>
+
+        <h3>Ejercicios integradores</h3>
+        <ol class="exercise-list">
+          <li>
+            <strong>Validador de notas:</strong> pide 3 notas, calcula el
+            promedio y di si el alumno aprobó.
+          </li>
+          <li>
+            <strong>Menú de cajero:</strong> crea un menú con Depósito, Retiro y
+            Salir usando <code>Segun</code>.
+          </li>
+          <li>
+            <strong>Tabla Pro:</strong> pide un número y genera su tabla de
+            multiplicar del 1 al 12.
+          </li>
+          <li>
+            <strong>Contador de positivos:</strong> pide 5 números y al final
+            indica cuántos fueron positivos.
+          </li>
+          <li>
+            <strong>Promedio de alumno:</strong> pide nombre del alumno, 3
+            calificaciones y muestra nombre, promedio y resultado final.
+          </li>
+        </ol>
+
+        <h3>Cómo pensar un problema antes de programarlo</h3>
+        <div class="mini-box">
+          <ol>
+            <li>Identifica qué datos entran.</li>
+            <li>Identifica qué proceso u operación se hará.</li>
+            <li>Identifica qué resultado debe salir.</li>
+            <li>Decide si necesitas variables, decisiones o ciclos.</li>
+            <li>Escribe primero el algoritmo simple y luego lo mejoras.</li>
+          </ol>
+        </div>
+
+        <div class="formula">
+          Entrada de datos → Proceso → Salida de resultados
+        </div>
+
+        <div class="important">
+          <strong>Consejo final:</strong> si en un examen no recuerdas todo el
+          código completo, al menos intenta escribir la lógica correcta:
+          declarar variables, leer datos, procesarlos y mostrar un resultado.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Guía creada para la comunidad de estudiantes de TI - UANL</p>
+      <p>&copy; 2026 Roberto Pérez Rodríguez</p>
+    </footer>
+  </body>
+</html>
